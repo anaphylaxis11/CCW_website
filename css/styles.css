@@ -1,0 +1,247 @@
+/*
+  Shared scrapbook design system
+  Edit the color variables below to change the whole site at once.
+*/
+:root {
+  --cream: #fff8ee;
+  --paper: #fffdf8;
+  --ink: #504842;
+  --muted: #81766f;
+  --berry: #d96f83;
+  --berry-dark: #b74e67;
+  --sage: #e4eddd;
+  --sage-dark: #829b76;
+  --yellow: #fbefc9;
+  --lilac: #ede5f4;
+  --rose: #f7e5e4;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "DM Sans", "Trebuchet MS", sans-serif;
+  --soft-shadow: 0 10px 28px rgb(98 69 54 / 8%);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--cream);
+  /* A very soft pink gingham grid. */
+  background-image:
+    linear-gradient(90deg, rgb(226 142 152 / 7%) 1px, transparent 1px),
+    linear-gradient(rgb(226 142 152 / 7%) 1px, transparent 1px);
+  background-size: 34px 34px;
+  font: 15px/1.7 var(--sans);
+}
+a { color: inherit; }
+.site-wrap { width: min(1050px, calc(100% - 40px)); margin: 0 auto; }
+.skip-link { position: absolute; top: -60px; left: 12px; z-index: 5; padding: 8px 12px; border-radius: 8px; background: white; }
+.skip-link:focus { top: 12px; }
+:focus-visible { outline: 3px solid var(--berry-dark); outline-offset: 3px; }
+
+/* Shared brand and scrapbook tab navigation. */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 112px;
+  padding: 14px 0;
+}
+.brand { display: flex; flex: 0 0 auto; align-items: center; gap: 11px; text-decoration: none; }
+.brand-berry {
+  display: grid;
+  width: 47px;
+  height: 47px;
+  place-items: center;
+  border: 1px solid #efd8d4;
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 2px 4px 0 #f3ded8;
+  font-size: 24px;
+  transform: rotate(-5deg);
+}
+.brand-title, .brand-note { display: block; }
+.brand-title { font: 600 18px/1.3 var(--serif); }
+.brand-note { color: var(--muted); font-size: 10px; letter-spacing: .3px; }
+.scrapbook-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.nav-tab {
+  padding: 8px 11px;
+  border: 1px solid rgb(106 82 69 / 8%);
+  border-bottom: 3px solid rgb(106 82 69 / 12%);
+  border-radius: 10px 10px 4px 4px;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform .15s;
+}
+.nav-tab:hover { transform: translateY(-3px); }
+.nav-tab[aria-current="page"] { box-shadow: inset 0 -2px 0 rgb(120 89 74 / 15%); }
+.tab-pink { background: var(--rose); transform: rotate(-1.5deg); }
+.tab-green { background: var(--sage); transform: rotate(1deg); }
+.tab-yellow { background: var(--yellow); transform: rotate(-.7deg); }
+.tab-lilac { background: var(--lilac); transform: rotate(1.2deg); }
+.tab-rose { background: var(--rose); transform: rotate(-1deg); }
+
+/* Shared paper cards, headings, and footer. */
+.paper-card {
+  border: 1px solid #f0e7d9;
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--soft-shadow);
+}
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 10px; font: 600 clamp(38px, 6vw, 54px)/1.12 var(--serif); letter-spacing: -1px; }
+h2 { margin-bottom: 10px; font: 600 23px/1.25 var(--serif); }
+.eyebrow, .section-kicker {
+  color: var(--sage-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+.eyebrow { color: var(--berry-dark); }
+.pink-ink { color: var(--berry); }
+.lead { max-width: 590px; margin-bottom: 0; color: var(--muted); font-size: 14px; }
+.placeholder-copy { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px 4px 28px;
+  color: #93877d;
+  font-size: 10px;
+  letter-spacing: .2px;
+}
+.site-footer a { text-decoration-color: #d3a6a3; text-underline-offset: 3px; }
+
+/* Home page: a simple introduction with a few scrapbook accents. */
+.home-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  min-height: 285px;
+  overflow: hidden;
+  padding: 38px 7%;
+}
+.home-card::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 10px;
+  background: repeating-linear-gradient(45deg, #f1ccd0 0 7px, #fff6f1 7px 14px);
+  content: "";
+}
+.home-copy { position: relative; z-index: 1; }
+.home-copy h1 { margin-top: 8px; }
+.home-illustration { position: relative; min-height: 200px; }
+.sun-sticker {
+  position: absolute;
+  top: 8%;
+  right: 20%;
+  display: grid;
+  width: 53px;
+  height: 53px;
+  place-items: center;
+  border: 1px dashed #e4b86c;
+  border-radius: 50%;
+  background: #fff2c8;
+  color: #d9a649;
+  font-size: 33px;
+  transform: rotate(9deg);
+}
+.frog-art { position: absolute; top: 50%; left: 50%; font-size: 100px; filter: drop-shadow(0 8px 0 rgb(119 147 103 / 12%)); transform: translate(-50%, -40%); }
+.berry-art { position: absolute; z-index: 1; top: 53%; right: 13%; font-size: 55px; transform: rotate(12deg); }
+.flower { position: absolute; color: #d795a0; font-size: 38px; }
+.flower-a { top: 58%; left: 8%; transform: rotate(-12deg); }
+.flower-b { top: 27%; left: 18%; color: #c39bbd; font-size: 27px; }
+.heart-art { position: absolute; top: 44%; right: 6%; color: var(--berry); font-size: 29px; transform: rotate(13deg); }
+.tape { position: absolute; z-index: 2; top: -7px; left: 47%; width: 70px; height: 22px; background: rgb(241 211 184 / 65%); transform: rotate(3deg); }
+.intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0 38px; }
+.journal-note {
+  position: relative;
+  min-height: 170px;
+  padding: 23px 25px;
+  border: 1px solid #e7e0ce;
+  border-radius: 8px 15px 9px 13px;
+  background-color: #f4f1df;
+  background-image: repeating-linear-gradient(transparent 0 29px, rgb(168 174 142 / 18%) 30px 31px);
+  box-shadow: 3px 5px 0 rgb(134 117 91 / 8%);
+  transform: rotate(-.4deg);
+}
+.note-sage { background-color: #e9f0e3; background-image: none; transform: rotate(.4deg); }
+.journal-note h2 { margin: 5px 0 8px; }
+.journal-note .placeholder-copy { max-width: 450px; }
+.note-flower { position: absolute; top: 15px; right: 18px; color: #c18e9e; font-size: 24px; }
+.page-list { padding: 0 3px; }
+.section-heading { margin-bottom: 13px; }
+.section-heading h2 { margin: 0; font-size: 26px; }
+.page-links { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.page-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 76px;
+  padding: 13px 16px;
+  border: 1px solid rgb(105 83 67 / 9%);
+  border-radius: 11px 15px 11px 13px;
+  text-decoration: none;
+  transition: transform .15s;
+}
+.page-link:hover { transform: translateY(-2px); }
+.link-rose { background: #f7e5e4; }
+.link-sage { background: var(--sage); }
+.link-yellow { background: var(--yellow); }
+.link-lilac { background: #ede5f4; }
+.page-number { color: #907b6f; font: italic 13px var(--serif); }
+.page-link strong, .page-link small { display: block; }
+.page-link strong { font: 600 17px var(--serif); }
+.page-link small { color: var(--muted); font-size: 10px; }
+.page-arrow { margin-left: auto; color: #9f6a75; font-size: 18px; }
+
+/* Assignment pages share a simple title card and content-card grid. */
+.page-heading { position: relative; margin-bottom: 21px; padding: 28px 34px; overflow: hidden; }
+.page-heading h1 { margin-top: 5px; }
+.page-heading .lead { max-width: 650px; }
+.heading-doodle { position: absolute; top: 50%; right: 7%; font-size: 47px; opacity: .75; transform: translateY(-50%) rotate(-8deg); }
+.content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.content-card {
+  min-height: 158px;
+  padding: 20px 22px;
+  border: 1px solid rgb(105 83 67 / 8%);
+  border-radius: 11px 16px 11px 13px;
+  box-shadow: 0 6px 16px rgb(98 69 54 / 5%);
+}
+.content-card h2 { margin: 7px 0 8px; }
+.card-rose { background: #f7e5e4; }
+.card-sage { background: #e5eddf; }
+.card-yellow { background: #fbf0cf; }
+.card-lilac { background: #eee8f4; }
+
+@media (max-width: 900px) {
+  .site-header { align-items: flex-start; flex-direction: column; gap: 12px; padding: 18px 0; }
+  .scrapbook-nav { justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  .site-wrap { width: calc(100% - 24px); }
+  .site-header { min-height: 0; }
+  .scrapbook-nav { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .nav-tab { white-space: normal; padding: 8px 5px; font-size: 11px; transform: none; }
+  .home-card { grid-template-columns: 1fr; padding: 29px 8% 15px; }
+  .home-illustration { min-height: 170px; }
+  .frog-art { font-size: 82px; }
+  .berry-art { right: 16%; font-size: 46px; }
+  .intro-grid, .page-links, .content-grid { grid-template-columns: 1fr; }
+  .intro-grid { gap: 13px; margin: 19px 0 30px; }
+  .journal-note { min-height: 145px; }
+  .page-heading { padding: 24px 22px; }
+  .heading-doodle { top: 50%; right: 6%; font-size: 37px; opacity: .45; }
+  .content-grid { gap: 11px; }
+  .content-card { min-height: 135px; }
+  .site-footer { flex-direction: column; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
