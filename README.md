@@ -1,22 +1,15 @@
-# Anna’s Semester Journal
+# Anna’s Journal
 
-A four-page school portfolio starter made with plain HTML and CSS. It has no framework, backend, database, or build step. All personal portfolio copy remains labeled as a temporary placeholder.
-
-## Preview with VS Code Live Server
-
-1. Open this project folder in VS Code.
-2. Install the **Live Server** extension if needed.
-3. Open `index.html` and click **Go Live** in the VS Code status bar. You can also right-click `index.html` and choose **Open with Live Server**.
-4. Use the scrapbook tabs at the top to visit each page. Resize the browser to see the mobile layout.
+A four-page CCW class portfolio starter made with simple HTML and CSS. It has no framework, backend, database, or build step.
 
 ## Files
 
-- `index.html` — Home page and links to all three other portfolio pages.
-- `communication.html` — communication goal, activities, timeline, and reflection placeholders.
-- `independence.html` — independence goal and placeholders for CAD, Girls Who Code, dance, exercise, other examples, and reflection.
-- `reflection.html` — placeholders for overall progress, challenges, discoveries, and future goals.
-- `css/styles.css` — shared colors, typography, scrapbook navigation, cards, and responsive layouts.
+- `index.html` — Home page and links to the other portfolio pages.
+- `communication.html` — communication goal and experiences
+- `independence.html` — independence goal and experiences
+- `reflection.html` — what worked and what didn't
+- `css/styles.css` — colors, fonts, cards and layouts
 
-All page and stylesheet links are relative, so the site works in Live Server and can be hosted on GitHub Pages, including from a project subfolder. The optional Google Fonts load when internet is available; fallback fonts are included.
+When the internet is available, the Google Fonts load, but if there isn't there are fallback fonts.
 
 
